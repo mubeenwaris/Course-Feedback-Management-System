@@ -1,0 +1,65 @@
+# Root .gitignore for Course Feedback Management System
+
+# Sensitive files - DO NOT COMMIT
+**/appsettings.json
+**/appsettings.*.json
+!**/appsettings.json.example
+!**/appsettings.Staging.json.example
+
+# Build outputs
+**/bin/
+**/obj/
+**/wwwroot/dist/
+**/wwwroot/browser/
+
+# Node modules
+**/node_modules/
+
+# User uploads
+**/wwwroot/uploads/
+
+# Logs
+**/App_Data/Logs/
+**/*.log
+
+# IDE
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Package files
+*.nupkg
+packages/
+
+# Test results
+**/TestResults/
+**/coverage/
+
+# Angular
+.angular/
+**/.angular/
+
+# Database files
+*.mdf
+*.ldf
+*.db
+
+# Secrets
+**/secrets.json
+

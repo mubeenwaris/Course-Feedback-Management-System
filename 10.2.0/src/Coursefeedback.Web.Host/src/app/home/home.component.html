@@ -1,0 +1,70 @@
+﻿<div [@routerTransition]>
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <h1>{{ 'HomePage' | localize }}</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content px-2">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-3 col-6">
+                    <div class="small-box bg-primary">
+                        <div class="inner">
+                            <h3>{{ totalFeedbacks }}</h3>
+                            <p>{{ 'TotalFeedbackCount' | localize }}</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <a routerLink="/app/feedbacks" class="small-box-footer">
+                            {{ 'Feedbacks' | localize }}
+                            <i class="fas fa-arrow-circle-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">{{ 'TopCoursesByAverageRating' | localize }}</h3>
+                        </div>
+                        <div class="card-body table-responsive p-0">
+                            <table class="table table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>{{ 'CourseName' | localize }}</th>
+                                        <th>{{ 'Rating' | localize }}</th>
+                                        <th>{{ 'Feedbacks' | localize }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (topCourses.length === 0) {
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted py-4">
+                                                {{ 'NoData' | localize }}
+                                            </td>
+                                        </tr>
+                                    } @else {
+                                        <tr *ngFor="let course of topCourses; index as idx">
+                                            <td>{{ idx + 1 }}</td>
+                                            <td>{{ course.courseName }}</td>
+                                            <td>{{ course.averageRating | number: '1.1-2' }}</td>
+                                            <td>{{ course.feedbackCount }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

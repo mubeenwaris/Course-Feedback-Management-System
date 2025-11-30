@@ -1,0 +1,6 @@
+{
+  "ConnectionStrings": {
+    "Default": "Server=localhost; Database=CoursefeedbackDb; User Id=sa; Password=YourPasswordHere; TrustServerCertificate=True;"
+  }
+}
+

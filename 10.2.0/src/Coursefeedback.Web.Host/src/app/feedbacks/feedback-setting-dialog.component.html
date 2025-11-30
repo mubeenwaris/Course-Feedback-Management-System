@@ -1,0 +1,21 @@
+<form class="form-horizontal" [formGroup]="form" (ngSubmit)="save()">
+    <div class="modal-body">
+        <div class="form-group">
+            <label>{{ 'MaxFeedbackPerCourse' | localize }}</label>
+            <input type="number" min="1" max="1000" class="form-control" formControlName="maxFeedbackPerCourse" />
+            <small class="text-muted d-block">
+                {{ 'MaxFeedbackLimitHint' | localize }}
+            </small>
+        </div>
+    </div>
+    <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="close()">
+            {{ 'Cancel' | localize }}
+        </button>
+        <button type="submit" class="btn bg-blue" [disabled]="saving">
+            <i class="fas fa-save"></i>
+            {{ 'Save' | localize }}
+        </button>
+    </div>
+</form>
+

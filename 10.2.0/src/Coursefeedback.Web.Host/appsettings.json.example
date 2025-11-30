@@ -1,0 +1,37 @@
+{
+  "ConnectionStrings": {
+    "Default": "Server=localhost;Database=CoursefeedbackDb;User Id=sa;Password=YourPasswordHere;TrustServerCertificate=True;"
+  },
+  "App": {
+    "ServerRootAddress": "http://localhost:5000/",
+    "ClientRootAddress": "http://localhost:4200/",
+    "CorsOrigins": "http://localhost:4200,http://localhost:8080,http://localhost:8081,http://localhost:3000"
+  },
+  "Authentication": {
+    "JwtBearer": {
+      "IsEnabled": "true",
+      "SecurityKey": "YOUR_SECURITY_KEY_HERE",
+      "Issuer": "Coursefeedback",
+      "Audience": "Coursefeedback"
+    }
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Debug",
+      "System": "Information",
+      "Microsoft": "Information",
+      "Microsoft.EntityFrameworkCore.Database.Command": "None"
+    }
+  },
+  "Kestrel": {
+    "Endpoints": {
+      "Http": {
+        "Url": "http://localhost:5000/"
+      }
+    }
+  },
+  "Swagger": {
+    "ShowSummaries": false
+  }
+}
+

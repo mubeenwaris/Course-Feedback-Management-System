@@ -1,0 +1,53 @@
+<form class="form-horizontal" [formGroup]="form" (ngSubmit)="save()">
+    <div class="modal-body">
+        <div class="form-group">
+            <label>{{ 'CourseName' | localize }}</label>
+            <select formControlName="courseId" class="form-control">
+                <option [ngValue]="null">{{ 'Select' | localize }}</option>
+                <option *ngFor="let course of courses" [ngValue]="course.id">{{ course.courseName }}</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>{{ 'StudentName' | localize }}</label>
+            <input type="text" class="form-control" formControlName="studentName" />
+        </div>
+        <div class="form-group">
+            <label>{{ 'Rating' | localize }}</label>
+            <input type="number" min="1" max="5" class="form-control" formControlName="rating" />
+        </div>
+        <div class="form-group">
+            <label>{{ 'Comment' | localize }}</label>
+            <textarea class="form-control" rows="3" formControlName="comment"></textarea>
+        </div>
+        <div class="form-group">
+            <label>{{ 'ProofDocument' | localize }}</label>
+            <div class="custom-file">
+                <input type="file" class="custom-file-input" id="feedbackProofFile" (change)="uploadFile($event)" />
+                <label class="custom-file-label" for="feedbackProofFile">
+                    {{ form.value.proofFileName || ('Select' | localize) }}
+                </label>
+            </div>
+            @if (uploading) {
+                <small class="text-muted d-block mt-1">{{ 'PleaseWait' | localize }}...</small>
+            }
+            @if (form.value.proofFilePath) {
+                <div class="mt-2">
+                    <span class="badge badge-info mr-2">{{ form.value.proofFileName }}</span>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeFile()">
+                        {{ 'Delete' | localize }}
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="close()">
+            {{ 'Cancel' | localize }}
+        </button>
+        <button type="submit" class="btn bg-blue" [disabled]="saving">
+            <i class="fas fa-save"></i>
+            {{ 'Save' | localize }}
+        </button>
+    </div>
+</form>
+

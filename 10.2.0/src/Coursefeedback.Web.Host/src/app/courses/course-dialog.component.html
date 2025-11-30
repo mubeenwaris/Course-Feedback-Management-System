@@ -1,0 +1,38 @@
+<form class="form-horizontal" [formGroup]="form" (ngSubmit)="save()">
+    <div class="modal-body">
+        <div class="form-group">
+            <label>{{ 'CourseName' | localize }}</label>
+            <input type="text" class="form-control" formControlName="courseName" />
+            @if (form.get('courseName').invalid && form.get('courseName').touched) {
+                <small class="text-danger">
+                    {{ 'ThisFieldIsRequired' | localize }}
+                </small>
+            }
+        </div>
+        <div class="form-group">
+            <label>{{ 'InstructorName' | localize }}</label>
+            <input type="text" class="form-control" formControlName="instructorName" />
+            @if (form.get('instructorName').invalid && form.get('instructorName').touched) {
+                <small class="text-danger">
+                    {{ 'ThisFieldIsRequired' | localize }}
+                </small>
+            }
+        </div>
+        <div class="form-group form-check">
+            <input id="courseIsActive" type="checkbox" class="form-check-input" formControlName="isActive" />
+            <label class="form-check-label" for="courseIsActive">
+                {{ 'IsActive' | localize }}
+            </label>
+        </div>
+    </div>
+    <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="close()">
+            {{ 'Cancel' | localize }}
+        </button>
+        <button type="submit" class="btn bg-blue" [disabled]="saving">
+            <i class="fas fa-save"></i>
+            {{ 'Save' | localize }}
+        </button>
+    </div>
+</form>
+
